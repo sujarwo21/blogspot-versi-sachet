@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Tambah Artikel{% endblock %}
+
+{% block content %}
+<h1>➕ Tambah Artikel</h1>
+<div class="card">
+    <div class="card-body">
+        <!-- ===== TAMBAH ENCTYPE! ===== -->
+        <form method="POST" enctype="multipart/form-data">
+            {{ form.hidden_tag() }}
+            
+            <div class="mb-3">
+                {{ form.title.label(class="form-label") }}
+                {{ form.title(class="form-control", placeholder="Masukkan judul artikel") }}
+            </div>
+            
+            <div class="mb-3">
+                {{ form.content.label(class="form-label") }}
+                {{ form.content(class="form-control", rows="10", placeholder="Tulis isi artikel di sini...") }}
+            </div>
+            
+            <!-- ===== UPLOAD GAMBAR ===== -->
+            <div class="mb-3">
+                <label class="form-label">📷 Upload Gambar dari HP</label>
+                <input type="file" name="image_file" class="form-control" accept="image/*">
+                <small class="text-muted">Klik "Pilih File" trus pilih gambar dari HP/komputer.</small>
+            </div>
+            
+            <!-- ===== ATAU PAKE LINK ===== -->
+            <div class="mb-3">
+                <label class="form-label">🔗 Atau Link Gambar</label>
+                {{ form.image(class="form-control", placeholder="Paste link gambar di sini") }}
+                <small class="text-muted">Pilih salah satu: upload file atau pake link.</small>
+            </div>
+            
+            <!-- ===== KATEGORI ===== -->
+            <div class="mb-3">
+                <label class="form-label">Kategori</label>
+                {{ form.category(class="form-control", placeholder="Misal: Cerpen, Puisi, Opini, Musik") }}
+                <small class="text-muted">Opsional. Gunakan satu kata.</small>
+            </div>
+            
+            {{ form.submit(class="btn btn-primary") }}
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Batal</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

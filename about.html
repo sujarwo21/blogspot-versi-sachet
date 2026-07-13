@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Tentang - FAHRI BLOGSPOT{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            
+            <!-- Judul -->
+            <h1 class="display-4 fw-bold" style="font-family: 'Righteous', cursive; color: #fff; border-left: 5px solid #cc0000; padding-left: 20px;">
+                <i class="fas fa-skull" style="color: #cc0000;"></i> Tentang Saya
+            </h1>
+            
+            <div style="width: 80px; height: 3px; background: #cc0000; margin: 20px 0 30px;"></div>
+            
+            <!-- Konten (GANTI PAKE CERITA LO!) -->
+            <div style="font-size: 1.1rem; line-height: 2; color: #c0c0c0;">
+                <p>
+                    <strong style="color: #cc0000;">Halo.</strong> Gue Fahri.
+                </p>
+                <p>
+                    Gue cuma anak berandal yang suka nulis. Bukan sastrawan, bukan penulis terkenal. 
+                    Cuma orang yang percaya bahwa setiap kata punya beratnya sendiri.
+                </p>
+                <p>
+                    Blog ini gue bikin buat naro semua cerita, opini, dan kegilaan yang gak sempet gue omongin 
+                    di dunia nyata. Gue nulis soal hidup, tentang orang-orang yang gue temui, tentang 
+                    mimpi-mimpi yang masih gue genggam erat.
+                </p>
+                <p style="border-left: 3px solid #cc0000; padding-left: 20px; font-style: italic; color: #888;">
+                    "Kadang orang cuma lihat sampah, tapi gue lihat potensi."
+                </p>
+                <p>
+                    Kalo lo baca tulisan gue dan merasa <strong style="color: #cc0000;">gak sendirian</strong>, 
+                    itu udah lebih dari cukup.
+                </p>
+                <p>
+                    <i class="fas fa-guitar" style="color: #cc0000;"></i> Keep it heavy, keep it dark.
+                </p>
+                <p class="mt-4" style="font-family: 'Special Elite', cursive; color: #666;">
+                    — Fahri, 2026
+                </p>
+            </div>
+            
+            <!-- Tombol Kembali -->
+            <a href="{{ url_for('index') }}" class="btn btn-metal mt-4">
+                <i class="fas fa-arrow-left"></i> Kembali
+            </a>
+            
+        </div>
+    </div>
+</div>
+{% endblock %}

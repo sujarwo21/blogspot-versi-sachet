@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- ============================================================ -->
+<!-- LANDING PAGE EDGY -->
+<!-- ============================================================ -->
+<div class="landing-wrapper">
+
+    <div class="landing-content">
+
+        <!-- ICON -->
+        <div style="font-size: 4rem; color: #cc0000; margin-bottom: 10px; text-shadow: 0 0 60px rgba(204,0,0,0.2);">
+            <i class="fas fa-skull"></i>
+        </div>
+
+        <!-- JUDUL DENGAN GLITCH -->
+        <h1 class="glitch">FAHRI BLOGSPOT</h1>
+
+        <!-- GARIS KOTOR -->
+        <div style="width: 100px; height: 3px; background: #cc0000; margin: 20px auto; opacity: 0.6;"></div>
+
+        <!-- TAGLINE -->
+        <p id="typing-text" style="font-family: 'Special Elite', cursive; font-size: 1.5rem; color: #ffffff; letter-spacing: 1px; line-height: 1.6; min-height: 60px;">
+        </p>
+
+        <!-- SUB QUOTE -->
+        <p style="font-family: 'Roboto Condensed', sans-serif; font-size: 1rem; color: #cccccc; text-transform: uppercase; letter-spacing: 2px; margin-top: 10px;">
+            — TEMPAT TULISAN-TULISAN LIAR LAHIR
+        </p>
+
+        <!-- GARIS KOTOR BAWAH -->
+        <div style="width: 60px; height: 2px; background: #2c2c2c; margin: 30px auto;"></div>
+
+        <!-- TOMBOL EXPLORE -->
+        <a href="#artikel" class="btn btn-metal-primary" style="padding: 12px 40px; font-size: 1rem;">
+            <i class="fas fa-arrow-down"></i> EXPLORE
+        </a>
+
+    </div>
+
+</div>
+
+<!-- ============================================================ -->
+<!-- ARTIKEL TERBARU -->
+<!-- ============================================================ -->
+<div id="artikel" class="mt-5 pt-3">
+
+    <h2 style="font-family: 'Oswald', sans-serif; font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: 2px; border-left: 4px solid #cc0000; padding-left: 15px; margin-bottom: 30px;">
+        <i class="fas fa-fire" style="color: #cc0000;"></i> Artikel Terbaru
+    </h2>
+
+    <div class="row">
+        {% for article in articles %}
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card card-metal h-100">
+                {% if article.image %}
+                <img src="{{ article.image }}" class="card-img-top" alt="{{ article.title }}">
+                {% endif %}
+                
+                <!-- ===== CARD BODY (HANYA 1) ===== -->
+                <div class="card-body d-flex flex-column">
+                    <!-- KATEGORI -->
+                    {% if article.category %}
+                        <small style="color: #cc0000; font-family: 'Special Elite', cursive; margin-bottom: 5px;">
+                            <i class="fas fa-tag"></i> {{ article.category }}
+                        </small>
+                    {% endif %}
+                    
+                    <h5 class="card-title">{{ article.title }}</h5>
+                    <p class="card-text flex-grow-1">{{ article.content | truncate(150) }}</p>
+                    
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <small class="text-muted"><i class="far fa-calendar-alt"></i> {{ article.created_at.strftime('%d %b %Y') }}</small>
+                        <a href="{{ url_for('detail', id=article.id) }}" class="btn btn-metal btn-sm">BACA →</a>
+                    </div>
+                </div>
+                <!-- ===== END CARD BODY ===== -->
+                
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+{% endblock %}

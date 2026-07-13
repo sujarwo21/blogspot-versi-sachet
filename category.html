@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Kategori: {{ category }} - FAHRI BLOGSPOT{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h2 style="font-family: 'Oswald', sans-serif; color: #fff;">
+        <i class="fas fa-tag" style="color: #cc0000;"></i> Kategori: {{ category }}
+    </h2>
+    <div style="width: 60px; height: 3px; background: #cc0000; margin: 15px 0 30px;"></div>
+    
+    {% if articles %}
+        <div class="row">
+            {% for article in articles %}
+            <div class="col-md-6 mb-4">
+                <div class="card card-metal h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ article.title }}</h5>
+                        <p class="card-text">{{ article.content | truncate(150) }}</p>
+                        <a href="{{ url_for('detail', id=article.id) }}" class="btn btn-metal btn-sm">
+                            BACA →
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p style="color: #888;">Belum ada artikel di kategori "{{ category }}"</p>
+    {% endif %}
+    
+    <a href="{{ url_for('index') }}" class="btn btn-metal mt-3">
+        <i class="fas fa-arrow-left"></i> Kembali
+    </a>
+</div>
+{% endblock %}
